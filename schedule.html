@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今日の予定表 - 2026年3月3日</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 20px 24px;
+    }
+
+    /* Add task form */
+    .add-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .add-form input[type="time"],
+    .add-form input[type="text"] {
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .add-form input[type="time"] {
+      width: 130px;
+    }
+
+    .add-form input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .add-form input:focus {
+      border-color: #667eea;
+    }
+
+    .add-form select {
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+      cursor: pointer;
+      background: white;
+      transition: border-color 0.2s;
+    }
+
+    .add-form select:focus {
+      border-color: #667eea;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-add:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-add:active {
+      transform: translateY(0);
+    }
+
+    /* Schedule list */
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border-left: 4px solid #667eea;
+      background: #f8f9ff;
+      transition: transform 0.15s, box-shadow 0.15s;
+      position: relative;
+    }
+
+    .schedule-item:hover {
+      transform: translateX(3px);
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+    }
+
+    .schedule-item.done {
+      opacity: 0.55;
+      background: #f0f0f0;
+      border-left-color: #aaa;
+    }
+
+    .schedule-item.done .item-title {
+      text-decoration: line-through;
+    }
+
+    .item-time {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #667eea;
+      min-width: 52px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .schedule-item.done .item-time {
+      color: #999;
+    }
+
+    .item-category {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cat-work    { background: #dbeafe; color: #1d4ed8; }
+    .cat-meeting { background: #ede9fe; color: #7c3aed; }
+    .cat-break   { background: #dcfce7; color: #16a34a; }
+    .cat-personal{ background: #fef3c7; color: #b45309; }
+    .cat-other   { background: #f1f5f9; color: #475569; }
+
+    .item-title {
+      flex: 1;
+      font-size: 0.98rem;
+      color: #1e293b;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-check, .btn-delete {
+      border: none;
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-check  { background: #dcfce7; color: #16a34a; }
+    .btn-check:hover  { background: #bbf7d0; }
+    .btn-delete { background: #fee2e2; color: #dc2626; }
+    .btn-delete:hover { background: #fecaca; }
+
+    .empty-msg {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      padding: 30px 0;
+    }
+
+    /* Stats bar */
+    .stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      flex: 1;
+      min-width: 120px;
+      background: #f8f9ff;
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-align: center;
+    }
+
+    .stat-item .stat-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #667eea;
+    }
+
+    .stat-item .stat-label {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-top: 16px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar-bg {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Clock */
+    .current-time {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1e293b;
+      text-align: center;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .current-date {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    /* Default schedule notice */
+    .notice {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.4rem; }
+      .add-form { flex-direction: column; }
+      .add-form input[type="time"],
+      .add-form input[type="text"],
+      .add-form select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>今日の予定表</h1>
+      <p id="headerDate"></p>
+    </div>
+
+    <!-- Clock -->
+    <div class="card">
+      <div class="card-body">
+        <div class="current-time" id="clock">--:--:--</div>
+        <div class="current-date" id="clockDate"></div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="card">
+      <div class="card-header">
+        <span>&#128202;</span>
+        <h2>進捗状況</h2>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-item">
+            <div class="stat-num" id="statTotal">0</div>
+            <div class="stat-label">合計タスク</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="statDone">0</div>
+            <div class="stat-label">完了</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="statRemain">0</div>
+            <div class="stat-label">残り</div>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>完了率</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add task -->
+    <div class="card">
+      <div class="card-header">
+        <span>&#43;</span>
+        <h2>予定を追加</h2>
+      </div>
+      <div class="card-body">
+        <div class="add-form">
+          <input type="time" id="inputTime" value="09:00">
+          <input type="text" id="inputTitle" placeholder="予定の内容を入力..." maxlength="80">
+          <select id="inputCategory">
+            <option value="work">仕事</option>
+            <option value="meeting">会議</option>
+            <option value="break">休憩</option>
+            <option value="personal">個人</option>
+            <option value="other">その他</option>
+          </select>
+          <button class="btn-add" onclick="addTask()">追加</button>
+        </div>
+        <p class="notice">Enterキーでも追加できます</p>
+      </div>
+    </div>
+
+    <!-- Schedule list -->
+    <div class="card">
+      <div class="card-header">
+        <span>&#128197;</span>
+        <h2>本日のスケジュール</h2>
+      </div>
+      <div class="card-body">
+        <div class="schedule-list" id="scheduleList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+    const CAT_LABEL = { work: '仕事', meeting: '会議', break: '休憩', personal: '個人', other: 'その他' };
+    const CAT_CLASS = { work: 'cat-work', meeting: 'cat-meeting', break: 'cat-break', personal: 'cat-personal', other: 'cat-other' };
+    const BORDER_COLOR = { work: '#3b82f6', meeting: '#8b5cf6', break: '#22c55e', personal: '#f59e0b', other: '#94a3b8' };
+
+    // Default schedule for today
+    let tasks = [
+      { id: 1, time: '07:00', title: '起床・朝の準備', category: 'personal', done: false },
+      { id: 2, time: '07:30', title: '朝食', category: 'break', done: false },
+      { id: 3, time: '08:30', title: '出勤・移動', category: 'personal', done: false },
+      { id: 4, time: '09:00', title: '業務開始・メール確認', category: 'work', done: false },
+      { id: 5, time: '10:00', title: '午前ミーティング', category: 'meeting', done: false },
+      { id: 6, time: '12:00', title: '昼食休憩', category: 'break', done: false },
+      { id: 7, time: '13:00', title: '午後の業務', category: 'work', done: false },
+      { id: 8, time: '15:00', title: '進捗確認ミーティング', category: 'meeting', done: false },
+      { id: 9, time: '15:30', title: '資料作成・レビュー', category: 'work', done: false },
+      { id: 10, time: '17:30', title: '業務終了・退勤', category: 'personal', done: false },
+      { id: 11, time: '18:30', title: '夕食', category: 'break', done: false },
+      { id: 12, time: '20:00', title: '自由時間・趣味', category: 'personal', done: false },
+      { id: 13, time: '22:30', title: '就寝準備', category: 'personal', done: false },
+    ];
+
+    let nextId = 14;
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function updateClock() {
+      const now = new Date();
+      const h = pad(now.getHours()), m = pad(now.getMinutes()), s = pad(now.getSeconds());
+      document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+
+      const y = now.getFullYear();
+      const mo = now.getMonth() + 1;
+      const d = now.getDate();
+      const wd = WEEKDAYS[now.getDay()];
+      document.getElementById('clockDate').textContent = `${y}年${mo}月${d}日（${wd}）`;
+    }
+
+    function formatDate(date) {
+      const y = date.getFullYear();
+      const mo = date.getMonth() + 1;
+      const d = date.getDate();
+      const wd = WEEKDAYS[date.getDay()];
+      return `${y}年${mo}月${d}日（${wd}）`;
+    }
+
+    function render() {
+      const sorted = [...tasks].sort((a, b) => a.time.localeCompare(b.time));
+      const list = document.getElementById('scheduleList');
+
+      if (sorted.length === 0) {
+        list.innerHTML = '<div class="empty-msg">予定がありません。上のフォームから追加してください。</div>';
+      } else {
+        list.innerHTML = sorted.map(t => `
+          <div class="schedule-item ${t.done ? 'done' : ''}" id="item-${t.id}"
+               style="border-left-color: ${BORDER_COLOR[t.category]}">
+            <span class="item-time">${t.time}</span>
+            <span class="item-category ${CAT_CLASS[t.category]}">${CAT_LABEL[t.category]}</span>
+            <span class="item-title">${escHtml(t.title)}</span>
+            <div class="item-actions">
+              <button class="btn-check" onclick="toggleDone(${t.id})" title="${t.done ? '未完了に戻す' : '完了にする'}">
+                ${t.done ? '↩' : '✓'}
+              </button>
+              <button class="btn-delete" onclick="deleteTask(${t.id})" title="削除">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const total = tasks.length;
+      const done = tasks.filter(t => t.done).length;
+      const remain = total - done;
+      const pct = total > 0 ? Math.round(done / total * 100) : 0;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statDone').textContent = done;
+      document.getElementById('statRemain').textContent = remain;
+      document.getElementById('progressPct').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function escHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function addTask() {
+      const time = document.getElementById('inputTime').value;
+      const title = document.getElementById('inputTitle').value.trim();
+      const category = document.getElementById('inputCategory').value;
+
+      if (!title) {
+        document.getElementById('inputTitle').focus();
+        return;
+      }
+
+      tasks.push({ id: nextId++, time, title, category, done: false });
+      document.getElementById('inputTitle').value = '';
+      render();
+    }
+
+    function toggleDone(id) {
+      const t = tasks.find(t => t.id === id);
+      if (t) t.done = !t.done;
+      render();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      render();
+    }
+
+    // Enter key to add
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('inputTitle').addEventListener('keydown', e => {
+        if (e.key === 'Enter') addTask();
+      });
+
+      const today = new Date();
+      document.getElementById('headerDate').textContent = formatDate(today);
+      document.title = `今日の予定表 - ${formatDate(today)}`;
+
+      updateClock();
+      setInterval(updateClock, 1000);
+      render();
+    });
+  </script>
+</body>
+</html>
