@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ようこそ！</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 48px 64px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      max-width: 480px;
+      width: 90%;
+    }
+
+    .emoji {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #333;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .greeting {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .greeting:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    .message {
+      margin-top: 24px;
+      font-size: 1.2rem;
+      color: #667eea;
+      font-weight: 600;
+      min-height: 28px;
+      transition: opacity 0.4s;
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="emoji">👋</div>
+    <h1>こんにちは！</h1>
+    <p class="subtitle">
+      このページへようこそ。<br>
+      ボタンを押して挨拶してみましょう！
+    </p>
+    <button class="greeting" onclick="greet()">挨拶する</button>
+    <p class="message" id="message"></p>
+    <p class="footer">シンプルな挨拶ホームページ</p>
+  </div>
+
+  <script>
+    const messages = [
+      "はじめまして！どうぞよろしく！",
+      "今日もいい一日を！",
+      "お会いできて嬉しいです！",
+      "ご訪問ありがとうございます！",
+      "笑顔で過ごしましょう！",
+    ];
+
+    let index = 0;
+
+    function greet() {
+      const el = document.getElementById("message");
+      el.style.opacity = 0;
+      setTimeout(() => {
+        el.textContent = messages[index % messages.length];
+        el.style.opacity = 1;
+        index++;
+      }, 200);
+    }
+  </script>
+</body>
+</html>
