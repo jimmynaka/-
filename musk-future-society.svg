@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1900" font-family="'Helvetica Neue', 'Hiragino Sans', 'Yu Gothic', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a0e27"/>
+      <stop offset="50%" stop-color="#1a1f4a"/>
+      <stop offset="100%" stop-color="#2d1b69"/>
+    </linearGradient>
+    <linearGradient id="pathGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff4e50"/>
+      <stop offset="30%" stop-color="#f9a825"/>
+      <stop offset="60%" stop-color="#4fc3f7"/>
+      <stop offset="100%" stop-color="#b388ff"/>
+    </linearGradient>
+    <radialGradient id="stage0" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#c92a2a"/>
+    </radialGradient>
+    <radialGradient id="stage1" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#ff922b"/>
+      <stop offset="100%" stop-color="#d9480f"/>
+    </radialGradient>
+    <radialGradient id="stage2" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#fcc419"/>
+      <stop offset="100%" stop-color="#e67700"/>
+    </radialGradient>
+    <radialGradient id="stage3" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#94d82d"/>
+      <stop offset="100%" stop-color="#2b8a3e"/>
+    </radialGradient>
+    <radialGradient id="stage4" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#4dabf7"/>
+      <stop offset="100%" stop-color="#1864ab"/>
+    </radialGradient>
+    <radialGradient id="stage5" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#9775fa"/>
+      <stop offset="100%" stop-color="#5f3dc4"/>
+    </radialGradient>
+    <radialGradient id="stage6" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#f8f9fa"/>
+      <stop offset="100%" stop-color="#adb5bd"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softshadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="0" dy="2" result="off"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1900" fill="url(#bgGrad)"/>
+
+  <g opacity="0.3">
+    <circle cx="120" cy="200" r="1" fill="#fff"/>
+    <circle cx="850" cy="150" r="1.5" fill="#fff"/>
+    <circle cx="300" cy="400" r="1" fill="#fff"/>
+    <circle cx="700" cy="650" r="1.2" fill="#fff"/>
+    <circle cx="150" cy="900" r="1" fill="#fff"/>
+    <circle cx="880" cy="1100" r="1.3" fill="#fff"/>
+    <circle cx="400" cy="1300" r="1" fill="#fff"/>
+    <circle cx="250" cy="1600" r="1.4" fill="#fff"/>
+    <circle cx="750" cy="1750" r="1" fill="#fff"/>
+    <circle cx="500" cy="80" r="1.2" fill="#fff"/>
+    <circle cx="920" cy="500" r="1" fill="#fff"/>
+    <circle cx="60" cy="700" r="1.1" fill="#fff"/>
+  </g>
+
+  <text x="500" y="70" text-anchor="middle" fill="#fff" font-size="38" font-weight="700" letter-spacing="2">
+    THE MUSK ROADMAP
+  </text>
+  <text x="500" y="105" text-anchor="middle" fill="#ffd43b" font-size="18" letter-spacing="3">
+    貨幣が不要になる社会への 7 段階
+  </text>
+  <text x="500" y="135" text-anchor="middle" fill="#adb5bd" font-size="14" font-style="italic">
+    Based on Elon Musk's 2025–2026 statements
+  </text>
+
+  <path d="M 500 180 C 200 280, 800 400, 500 500 C 200 600, 800 720, 500 820 C 200 920, 800 1040, 500 1140 C 200 1240, 800 1360, 500 1460 C 350 1540, 650 1620, 500 1700"
+        stroke="url(#pathGrad)" stroke-width="3" fill="none" opacity="0.5" stroke-dasharray="6 6"/>
+
+  <!-- Stage 0 -->
+  <g transform="translate(500,230)">
+    <circle r="55" fill="url(#stage0)" filter="url(#glow)"/>
+    <text text-anchor="middle" y="-5" fill="#fff" font-size="14" font-weight="600">STAGE</text>
+    <text text-anchor="middle" y="25" fill="#fff" font-size="42" font-weight="800">0</text>
+  </g>
+  <g transform="translate(130,195)">
+    <rect width="300" height="95" rx="10" fill="#1a1f4a" stroke="#ff6b6b" stroke-width="1.5" filter="url(#softshadow)"/>
+    <text x="15" y="25" fill="#ff6b6b" font-size="12" font-weight="700" letter-spacing="1.5">NOW — 2026</text>
+    <text x="15" y="48" fill="#fff" font-size="18" font-weight="700">AGI 出現の兆し</text>
+    <text x="15" y="70" fill="#dee2e6" font-size="12">AIが個人の知能を超え始める</text>
+    <text x="15" y="85" fill="#dee2e6" font-size="12">ヒューマノイドロボットが実用化</text>
+  </g>
+
+  <!-- Stage 1 -->
+  <g transform="translate(500,430)">
+    <circle r="55" fill="url(#stage1)" filter="url(#glow)"/>
+    <text text-anchor="middle" y="-5" fill="#fff" font-size="14" font-weight="600">STAGE</text>
+    <text text-anchor="middle" y="25" fill="#fff" font-size="42" font-weight="800">1</text>
+  </g>
+  <g transform="translate(570,395)">
+    <rect width="330" height="95" rx="10" fill="#1a1f4a" stroke="#ff922b" stroke-width="1.5" filter="url(#softshadow)"/>
+    <text x="15" y="25" fill="#ff922b" font-size="12" font-weight="700" letter-spacing="1.5">2026 — 2033  (痛みの移行期)</text>
+    <text x="15" y="48" fill="#fff" font-size="18" font-weight="700">雇用崩壊の始まり</text>
+    <text x="15" y="70" fill="#dee2e6" font-size="12">ホワイトカラー職から順に消失</text>
+    <text x="15" y="85" fill="#dee2e6" font-size="12">3〜7年の社会混乱期</text>
+  </g>
+
+  <!-- Stage 2 -->
+  <g transform="translate(500,630)">
+    <circle r="55" fill="url(#stage2)" filter="url(#glow)"/>
+    <text text-anchor="middle" y="-5" fill="#fff" font-size="14" font-weight="600">STAGE</text>
+    <text text-anchor="middle" y="25" fill="#fff" font-size="42" font-weight="800">2</text>
+  </g>
+  <g transform="translate(100,595)">
+    <rect width="330" height="95" rx="10" fill="#1a1f4a" stroke="#fcc419" stroke-width="1.5" filter="url(#softshadow)"/>
+    <text x="15" y="25" fill="#fcc419" font-size="12" font-weight="700" letter-spacing="1.5">2030s</text>
+    <text x="15" y="48" fill="#fff" font-size="18" font-weight="700">ロボット大量配備</text>
+    <text x="15" y="70" fill="#dee2e6" font-size="12">Tesla Optimus などが社会に浸透</text>
+    <text x="15" y="85" fill="#dee2e6" font-size="12">生産性が爆発的に拡大</text>
+  </g>
+
+  <!-- Stage 3 -->
+  <g transform="translate(500,830)">
+    <circle r="55" fill="url(#stage3)" filter="url(#glow)"/>
+    <text text-anchor="middle" y="-5" fill="#fff" font-size="14" font-weight="600">STAGE</text>
+    <text text-anchor="middle" y="25" fill="#fff" font-size="42" font-weight="800">3</text>
+  </g>
+  <g transform="translate(570,795)">
+    <rect width="330" height="95" rx="10" fill="#1a1f4a" stroke="#94d82d" stroke-width="1.5" filter="url(#softshadow)"/>
+    <text x="15" y="25" fill="#94d82d" font-size="12" font-weight="700" letter-spacing="1.5">2035頃</text>
+    <text x="15" y="48" fill="#fff" font-size="18" font-weight="700">限界費用ゼロ時代</text>
+    <text x="15" y="70" fill="#dee2e6" font-size="12">AI・ロボットの運用コストが消滅</text>
+    <text x="15" y="85" fill="#dee2e6" font-size="12">生産の制約が取り払われる</text>
+  </g>
+
+  <!-- Stage 4 -->
+  <g transform="translate(500,1030)">
+    <circle r="55" fill="url(#stage4)" filter="url(#glow)"/>
+    <text text-anchor="middle" y="-5" fill="#fff" font-size="14" font-weight="600">STAGE</text>
+    <text text-anchor="middle" y="25" fill="#fff" font-size="42" font-weight="800">4</text>
+  </g>
+  <g transform="translate(100,995)">
+    <rect width="330" height="95" rx="10" fill="#1a1f4a" stroke="#4dabf7" stroke-width="1.5" filter="url(#softshadow)"/>
+    <text x="15" y="25" fill="#4dabf7" font-size="12" font-weight="700" letter-spacing="1.5">2035 — 2045</text>
+    <text x="15" y="48" fill="#fff" font-size="18" font-weight="700">希少性の消滅</text>
+    <text x="15" y="70" fill="#dee2e6" font-size="12">モノ・サービスが過剰供給</text>
+    <text x="15" y="85" fill="#dee2e6" font-size="12">"Abundance（豊穣）" の時代へ</text>
+  </g>
+
+  <!-- Stage 5 -->
+  <g transform="translate(500,1230)">
+    <circle r="55" fill="url(#stage5)" filter="url(#glow)"/>
+    <text text-anchor="middle" y="-5" fill="#fff" font-size="14" font-weight="600">STAGE</text>
+    <text text-anchor="middle" y="25" fill="#fff" font-size="42" font-weight="800">5</text>
+  </g>
+  <g transform="translate(570,1195)">
+    <rect width="330" height="95" rx="10" fill="#1a1f4a" stroke="#9775fa" stroke-width="1.5" filter="url(#softshadow)"/>
+    <text x="15" y="25" fill="#9775fa" font-size="12" font-weight="700" letter-spacing="1.5">制度変革</text>
+    <text x="15" y="48" fill="#fff" font-size="18" font-weight="700">Universal High Income</text>
+    <text x="15" y="70" fill="#dee2e6" font-size="12">UBIより高水準の所得配分</text>
+    <text x="15" y="85" fill="#dee2e6" font-size="12">購買力を全人類に保障</text>
+  </g>
+
+  <!-- Stage 6 -->
+  <g transform="translate(500,1430)">
+    <circle r="60" fill="url(#stage6)" filter="url(#glow)"/>
+    <text text-anchor="middle" y="-5" fill="#1a1f4a" font-size="14" font-weight="600">STAGE</text>
+    <text text-anchor="middle" y="25" fill="#1a1f4a" font-size="42" font-weight="800">6</text>
+  </g>
+  <g transform="translate(100,1395)">
+    <rect width="330" height="95" rx="10" fill="#1a1f4a" stroke="#f8f9fa" stroke-width="1.5" filter="url(#softshadow)"/>
+    <text x="15" y="25" fill="#f8f9fa" font-size="12" font-weight="700" letter-spacing="1.5">2045 以降</text>
+    <text x="15" y="48" fill="#fff" font-size="18" font-weight="700">貨幣の無意味化</text>
+    <text x="15" y="70" fill="#dee2e6" font-size="12">貯蓄・退職金が意味を失う</text>
+    <text x="15" y="85" fill="#dee2e6" font-size="12">"Money is irrelevant"</text>
+  </g>
+
+  <!-- Final: Post-scarcity society -->
+  <g transform="translate(500,1650)">
+    <circle r="90" fill="none" stroke="#ffd43b" stroke-width="2" opacity="0.6"/>
+    <circle r="75" fill="#2d1b69" stroke="#ffd43b" stroke-width="2"/>
+    <text text-anchor="middle" y="-25" fill="#ffd43b" font-size="13" font-weight="700" letter-spacing="2">FINAL</text>
+    <text text-anchor="middle" y="0" fill="#fff" font-size="18" font-weight="700">ポスト</text>
+    <text text-anchor="middle" y="22" fill="#fff" font-size="18" font-weight="700">スケアシティ</text>
+    <text text-anchor="middle" y="44" fill="#ffd43b" font-size="12" font-style="italic">"The Culture"</text>
+  </g>
+
+  <!-- Bottom message -->
+  <g transform="translate(500,1810)">
+    <text text-anchor="middle" fill="#ffd43b" font-size="14" font-weight="600" letter-spacing="2">
+      ⚠  最大の課題は物質的貧困ではなく "意味の喪失"
+    </text>
+    <text text-anchor="middle" y="22" fill="#adb5bd" font-size="12">
+      労働 = 義務  →  選択（趣味・スポーツ・ゲームのような行為）
+    </text>
+  </g>
+</svg>
